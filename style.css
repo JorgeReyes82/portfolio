@@ -1,28 +1,52 @@
 /* ------------------------------
+   IMPORTACIÓN DE FUENTES
+------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ------------------------------
+   PALETA DE COLORES
+------------------------------ */
+:root {
+  --fondo: #0f172a;
+  --superficie: #1e293b;
+  --fondo-menu: #111827;
+  --azul: #3b82f6;
+  --azul-claro: #60a5fa;
+  --azul-boton: #2563eb;
+  --azul-hover: #1d4ed8;
+  --titulo: #f1f5f9;
+  --texto: #e2e8f0;
+  --texto-secundario: #94a3b8;
+  --borde: #334155;
+  --blanco: #ffffff;
+}
+
+/* ------------------------------
    ESTILO GENERAL
 ------------------------------ */
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  background-color: #0f0f0f;
-  color: #e6e6e6;
+  background-color: var(--fondo);
+  color: var(--texto);
   line-height: 1.6;
 }
 
 h1, h2, h3 {
-  font-family: 'Playfair Display', serif;
-  letter-spacing: 1px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 /* ------------------------------
    MENÚ SUPERIOR
 ------------------------------ */
 nav {
-  background-color: #111;
+  background-color: var(--fondo-menu);
   padding: 1.2rem 2rem;
   position: sticky;
   top: 0;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--borde);
   z-index: 1000;
 }
 
@@ -30,6 +54,7 @@ nav ul {
   list-style: none;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 2.5rem;
   margin: 0;
   padding: 0;
@@ -37,14 +62,14 @@ nav ul {
 
 nav a {
   text-decoration: none;
-  color: #b4ffcb;
+  color: var(--texto);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: opacity 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 nav a:hover {
-  opacity: 0.6;
+  color: var(--azul-claro);
 }
 
 /* ------------------------------
@@ -57,19 +82,23 @@ nav a:hover {
   height: 60vh;
   text-align: center;
   padding: 4rem 2rem;
-  background: radial-gradient(circle at top, #1a1a1a, #0f0f0f);
+  background: radial-gradient(
+    circle at top,
+    var(--superficie),
+    var(--fondo)
+  );
 }
 
 .hero h1 {
   font-size: 4.5rem;
-  font-weight: 900;
-  color: #b4ffcb;
+  font-weight: 700;
+  color: var(--titulo);
   margin-bottom: 1rem;
 }
 
 .hero p {
   font-size: 1.2rem;
-  opacity: 0.8;
+  color: var(--texto-secundario);
   margin-bottom: 2rem;
 }
 
@@ -77,17 +106,18 @@ nav a:hover {
   display: inline-block;
   margin: 0.5rem;
   padding: 0.9rem 1.7rem;
-  background-color: #b4ffcb;
-  color: #0f0f0f;
-  border-radius: 50px;
+  background-color: var(--azul-boton);
+  color: var(--blanco);
+  border-radius: 8px;
   text-decoration: none;
-  font-weight: 700;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  font-weight: 600;
+  transition: transform 0.3s ease,
+              background-color 0.3s ease;
 }
 
 .botones a:hover {
   transform: translateY(-3px);
-  opacity: 0.85;
+  background-color: var(--azul-hover);
 }
 
 /* ------------------------------
@@ -97,11 +127,12 @@ section {
   padding: 4rem 2rem;
   max-width: 900px;
   margin: auto;
+  scroll-margin-top: 100px;
 }
 
 section h2 {
   font-size: 3rem;
-  color: #b4ffcb;
+  color: var(--titulo);
   margin-bottom: 1.5rem;
 }
 
@@ -114,7 +145,7 @@ section h2 {
 
 .texto-quien-soy p {
   font-size: 1.1rem;
-  opacity: 0.85;
+  color: var(--texto);
 }
 
 .imagen-quien-soy img {
@@ -137,7 +168,7 @@ section h2 {
 
 #competencias .nota-competencias {
   text-align: center;
-  opacity: 0.85;
+  color: var(--texto-secundario);
 }
 
 .lista-tecnologias {
@@ -146,31 +177,25 @@ section h2 {
   gap: 0.65rem 1.5rem;
   max-width: 760px;
   margin: 2rem auto 4rem;
+  padding: 2rem;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
 }
 
 .lista-tecnologias dt {
-  color: #b4ffcb;
+  color: var(--azul-claro);
   font-weight: 700;
 }
 
 .lista-tecnologias dd {
   margin: 0;
+  color: var(--texto);
 }
 
 #competencias li {
   margin-bottom: 0.8rem;
-  opacity: 0.9;
-}
-
-@media (max-width: 600px) {
-  .lista-tecnologias {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-  }
-
-  .lista-tecnologias dd {
-    margin-bottom: 0.9rem;
-  }
+  color: var(--texto);
 }
 
 /* ------------------------------
@@ -179,16 +204,18 @@ section h2 {
 .tarjeta-proyecto.doble {
   display: flex;
   gap: 2rem;
-  background-color: #1a1a1a;
+  background-color: var(--superficie);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  border: 1px solid #222;
-  transition: transform 0.3s ease;
+  border: 1px solid var(--borde);
+  transition: transform 0.3s ease,
+              border-color 0.3s ease;
 }
 
 .tarjeta-proyecto.doble:hover {
   transform: translateY(-5px);
+  border-color: var(--azul);
 }
 
 .portada-proyecto img {
@@ -197,42 +224,59 @@ section h2 {
 }
 
 .info-proyecto h3 {
-  color: #b4ffcb;
+  color: var(--titulo);
   margin-bottom: 0.5rem;
+}
+
+.info-proyecto p {
+  color: var(--texto-secundario);
 }
 
 .boton-descarga {
   display: inline-block;
   padding: 0.6rem 1.2rem;
-  background-color: #b4ffcb;
-  color: #0f0f0f;
-  border-radius: 20px;
+  background-color: var(--azul-boton);
+  color: var(--blanco);
+  border-radius: 8px;
   text-decoration: none;
-  font-weight: bold;
-  transition: opacity 0.3s ease;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
 }
 
 .boton-descarga:hover {
-  opacity: 0.8;
+  background-color: var(--azul-hover);
 }
 
 /* ------------------------------
    CV
 ------------------------------ */
 #cv {
-  background-color: #1a1a1a;
+  background-color: var(--superficie);
   border-radius: 12px;
   padding: 3rem 2rem;
-  border: 1px solid #222;
+  border: 1px solid var(--borde);
+}
+
+.cv-descarga {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 25px;
 }
 
 .boton-cv {
-  background-color: #b4ffcb;
-  color: #0f0f0f;
+  background-color: var(--azul-boton);
+  color: var(--blanco);
   padding: 0.8rem 1.5rem;
-  border-radius: 30px;
+  border-radius: 8px;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.boton-cv:hover {
+  background-color: var(--azul-hover);
 }
 
 .qr-cv {
@@ -243,17 +287,18 @@ section h2 {
 /* ------------------------------
    CONTACTO
 ------------------------------ */
-.info-contacto p,
-.info-contacto a {
-  opacity: 0.85;
+.info-contacto p {
+  color: var(--texto);
+  overflow-wrap: anywhere;
 }
 
 .info-contacto a {
-  color: #b4ffcb;
+  color: var(--azul-claro);
+  transition: color 0.3s ease;
 }
 
 .info-contacto a:hover {
-  opacity: 0.6;
+  color: var(--blanco);
 }
 
 /* ------------------------------
@@ -262,8 +307,75 @@ section h2 {
 footer {
   text-align: center;
   padding: 2rem;
-  background-color: #111;
-  color: #777;
+  background-color: var(--fondo-menu);
+  color: var(--texto-secundario);
   font-size: 0.9rem;
   margin-top: 4rem;
+  border-top: 1px solid var(--borde);
+}
+
+/* ------------------------------
+   DISEÑO RESPONSIVE
+------------------------------ */
+@media (max-width: 600px) {
+
+  nav {
+    padding: 1rem;
+  }
+
+  nav ul {
+    gap: 0.8rem 1.2rem;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  section {
+    padding: 2rem 1.2rem;
+    scroll-margin-top: 140px;
+  }
+
+  section h2 {
+    font-size: 2rem;
+  }
+
+  #quien-soy {
+    margin-top: 3rem;
+  }
+
+  .lista-tecnologias {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 1.2rem;
+  }
+
+  .lista-tecnologias dd {
+    margin-bottom: 0.9rem;
+  }
+
+  .tarjeta-proyecto.doble {
+    flex-direction: column;
+  }
+
+  .portada-proyecto img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .cv-descarga {
+    gap: 25px;
+  }
+
+  #cv {
+    padding: 2rem 1.2rem;
+  }
 }
