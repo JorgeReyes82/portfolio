@@ -219,6 +219,13 @@ section h2 {
 /* ------------------------------
    CV
 ------------------------------ */
+.cv-descarga {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
 #cv {
   background-color: #1a1a1a;
   border-radius: 12px;
